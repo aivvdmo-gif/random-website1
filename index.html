@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Random Website</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+    button {
+      padding: 15px 25px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    #siteName {
+      margin-top: 20px;
+      font-size: 20px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <button onclick="goRandom()">ランダムウェブサイトへ / Go to Random Website</button>
+  <div id="siteName"></div>
+
+  <script>
+    const sites = [
+      {url: "https://www.google.com", name: "Google / グーグル"},
+      {url: "https://www.wikipedia.org", name: "Wikipedia / ウィキペディア"},
+      {url: "https://www.youtube.com", name: "YouTube / ユーチューブ"}
+      // ここにさらにウェブサイトを追加していきます
+    ];
+
+    function goRandom() {
+      if (sites.length === 0) {
+        alert("もう残っているウェブサイトはありません！");
+        return;
+      }
+      const index = Math.floor(Math.random() * sites.length);
+      const site = sites.splice(index, 1)[0];
+
+      document.getElementById("siteName").innerText = "開くサイト: " + site.name;
+
+      setTimeout(() => {
+        window.location.href = site.url;
+      }, 500);
+    }
+  </script>
+</body>
+</html>
